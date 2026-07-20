@@ -123,16 +123,6 @@
           {
             title: "Sample 2",
             files: [
-              {label: "Ground-truth", src: "static/videos/P8F7UBx5jXM_scene-202/gt.mp4"},
-              {label: "V-AURA", src: "static/videos/P8F7UBx5jXM_scene-202/vaura.mp4"},
-              {label: "Ours-Diffusion", src: "static/videos/P8F7UBx5jXM_scene-202/sr_diff.mp4"},
-              {label: "Ours-ECT (NFE=1)", src: "static/videos/P8F7UBx5jXM_scene-202/ect_1step.mp4"},
-              {label: "Ours-ECT (NFE=4)", src: "static/videos/P8F7UBx5jXM_scene-202/ect_4step.mp4"},
-            ]
-          },
-          {
-            title: "Sample 3",
-            files: [
               {label: "Ground-truth", src: "static/videos/W2A_PcIhUVM_scene-149/gt.mp4"},
               {label: "V-AURA", src: "static/videos/W2A_PcIhUVM_scene-149/vaura.mp4"},
               {label: "Ours-Diffusion", src: "static/videos/W2A_PcIhUVM_scene-149/sr_diff.mp4"},
@@ -141,7 +131,7 @@
             ]
           },
           {
-            title: "Sample 4",
+            title: "Sample 3",
             files: [
               {label: "Ground-truth", src: "static/videos/6rALm87VODU_scene-28/gt.mp4"},
               {label: "V-AURA", src: "static/videos/6rALm87VODU_scene-28/vaura.mp4"},
@@ -151,7 +141,7 @@
             ]
           },
           {
-            title: "Sample 5",
+            title: "Sample 4",
             files: [
               {label: "Ground-truth", src: "static/videos/XrIKxSm5EVI_scene-102/gt.mp4"},
               {label: "V-AURA", src: "static/videos/XrIKxSm5EVI_scene-102/vaura.mp4"},
@@ -161,7 +151,7 @@
             ]
           },
           {
-            title: "Sample 6",
+            title: "Sample 5",
             files: [
               {label: "Ground-truth", src: "static/videos/5wUecxcGCGI_scene-1179/gt.mp4"},
               {label: "V-AURA", src: "static/videos/5wUecxcGCGI_scene-1179/vaura.mp4"},
@@ -171,7 +161,7 @@
             ]
           },
           {
-            title: "Sample 7",
+            title: "Sample 6",
             files: [
               {label: "Ground-truth", src: "static/videos/4keUlXV_z5w_scene-147/gt.mp4"},
               {label: "V-AURA", src: "static/videos/4keUlXV_z5w_scene-147/vaura.mp4"},
@@ -181,13 +171,23 @@
             ]
           },
           {
-            title: "Sample 8",
+            title: "Sample 7",
             files: [
               {label: "Ground-truth", src: "static/videos/4I1MBmrGloU_scene-29/gt.mp4"},
               {label: "V-AURA", src: "static/videos/4I1MBmrGloU_scene-29/vaura.mp4"},
               {label: "Ours-Diffusion", src: "static/videos/4I1MBmrGloU_scene-29/sr_diff.mp4"},
               {label: "Ours-ECT (NFE=1)", src: "static/videos/4I1MBmrGloU_scene-29/ect_1step.mp4"},
               {label: "Ours-ECT (NFE=4)", src: "static/videos/4I1MBmrGloU_scene-29/ect_4step.mp4"},
+            ]
+          },
+          {
+            title: "Sample 8",
+            files: [
+              {label: "Ground-truth", src: "static/videos/WeeWIjPb9nM_scene-694/gt.mp4"},
+              {label: "V-AURA", src: "static/videos/WeeWIjPb9nM_scene-694/vaura.mp4"},
+              {label: "Ours-Diffusion", src: "static/videos/WeeWIjPb9nM_scene-694/sr_diff.mp4"},
+              {label: "Ours-ECT (NFE=1)", src: "static/videos/WeeWIjPb9nM_scene-694/ect_1step.mp4"},
+              {label: "Ours-ECT (NFE=4)", src: "static/videos/WeeWIjPb9nM_scene-694/ect_4step.mp4"},
             ]
           },
         ];
@@ -323,7 +323,7 @@
         <div class="columns is-centered">
           <div class="column has-text-centered">
             <!-- TODO: Replace with your paper title -->
-            <h1 class="title is-1 publication-title">SoundReactor: Frame-level Online Video-to-Audio Generation</h1>
+            <h1 class="title is-1 publication-title">SoundReactor: Frame-level Streaming Video-to-Audio Generation</h1>
             <div class="is-size-5 publication-authors">
               <!-- TODO: Replace with your paper authors and their personal links -->
               <span class="author-block">
@@ -423,15 +423,16 @@
         <div class="content has-text-justified">
           <!-- TODO: Replace with your paper abstract -->
           <p>
-            Prevailing Video-to-Audio (V2A) generation models operate offline, assuming an entire video sequence or chunks of frames are available beforehand.
-            This critically limits their use in interactive applications such as live content creation and emerging generative world models. 
-            To address this gap, we introduce the novel task of frame-level online V2A generation, where a model autoregressively generates audio from video without access to future video frames.
-            Furthermore, we propose SoundReactor, which, to the best of our knowledge, is the first simple yet effective framework explicitly tailored for this task.
-            Our design enforces end-to-end causality and targets low per-frame latency with audio-visual synchronization.
-            Our model's backbone is a decoder-only causal transformer over continuous audio latents.
-            For vision conditioning, it leverages grid (patch) features extracted from the smallest variant of the DINOv2 vision encoder, which are aggregated into a single token per frame to maintain end-to-end causality and efficiency. 
-            The model is trained through a diffusion pre-training followed by consistency fine-tuning to accelerate the diffusion head decoding.
-            On a benchmark of diverse gameplay videos from AAA titles, our model successfully generates semantically and temporally aligned, high-quality full-band stereo audio, validated by both objective and human evaluations, at low per-frame token-level latency (26.6ms for the head NFE=1, 30.3ms for NFE=4 with 30FPS, 480p videos using a single H100.).
+            Video-to-Audio (V2A) generation has made rapid progress, but most existing methods assume an offline setting in which full clips or multi-frame chunks are available in advance. 
+            This limits their use for online visual streams from world models, renderers, and live media systems, where audio should be produced as frames arrive.
+            This motivates us to introduce the novel task of frame-level streaming V2A generation, where a model autoregressively generates audio from a video stream without access to future frames. 
+            This setting is challenging because the entire path from visual encoding to waveform emission must remain causal while maintaining high audio quality and audio-visual alignment under a tight per-frame latency budget. 
+            To address these challenges, we propose SoundReactor, the first baseline explicitly tailored for this task.
+            The backbone of our model is a decoder-only causal transformer with a diffusion head over continuous audio latents. 
+            Its lightweight visual conditioning scheme combines per-frame grid features and causal temporal differences from the preceding frame into a single conditioning token, enabling causal and efficient visual conditioning.
+            The model is trained through diffusion pre-training followed by consistency fine-tuning to accelerate diffusion-head decoding.
+            On a benchmark of diverse gameplay videos and real-world videos, under the frame-level streaming setup, our model generates semantically and temporally aligned, high-quality full-band stereo audio.
+            Notably, our model achieves 26.3 ms end-to-end waveform-level latency with a diffusion-head NFE of 1 for 480p videos on a single H100 GPU.
           </p>
         </div>
       </div>
@@ -440,41 +441,6 @@
 </section>
 <!-- End paper abstract -->
 
-<!-- Figures -->
-<section class="section" id="demo-samples">
-  <div class="container is-max-fullhd"> 
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-12">
-
-        <h2 class="title is-3">Our Scope and Framework</h2>
-    <!-- Figure 1 -->
-    <figure class="png-figure">
-      <img src="static/images/nse_task_def_horizon.png"
-           alt="Model overview of the frame-level online V2A pipeline"
-           loading="lazy" width="480" height="auto">
-      <figcaption>
-        <span class="fig-title">Figure 1.</span>
-        Our scope is the frame-level online video-to-audio (V2A) generation task, 
-        <strong>where future video frames are not available in advance.</strong><br>
-        This contrasts with the conventional offline V2A task, where an entire video sequence or chunks of frames are available in advance.
-      </figcaption>
-    </figure>
-
-    <!-- Figure 2 -->
-    <figure class="png-figure">
-      <img src="static/images/nse_overview.png"
-           alt="Training setup: datasets, losses, and streaming conditioning"
-           loading="lazy" width="480" height="auto">
-      <figcaption>
-        <span class="fig-title">Figure 2.</span>
-        Overview of SoundReactor. Our framework has three components: <br>(a)
-        Video token modeling, (b) Audio token modeling, and (c) Multimodal AR transformer with diffusion/ECT
-        head. <br> We propose a simple yet effective framework for the frame-level online V2A task.
-      </figcaption>
-    </figure>
-
-  </div>
-</section>
 
 
 
@@ -489,15 +455,18 @@
         <h2 class="title is-3">Demo Samples on OGameData<sup id="fn-1"><a class="ref" href="#ref-1">[1]</a></sup></h2>
         <p class="subtitle is-5 has-text-weight-semibold" style="margin-bottom:1rem">
           All models are trained on OGameData dataset. V-AURA<sup id="fn-1"><a class="ref" href="#ref-1">[2]</a></sup> is the state-of-the-art offline AR V2A model. <br>
-          Although it is the most analogous model to our setup, <br> it is not directly applicable to the frame-level online V2A task (See the manuscript for details.).<br>
-          To our best knowledge, <strong>our models are the first frame-level online V2A models.</strong><br>
-          Among our models, Ours-ECT (NFE=4) performs the best.
+          Although it is the most analogous model to our setup, <br> it is not directly applicable to the frame-level streaming V2A task (See the manuscript for details.).<br>
+          To our best knowledge, <strong>our models are the first frame-level streaming V2A models.</strong><br>
+          Among our models, Ours-ECT (NFE=4) performs the best. We only provide video condition.
         </p>
 
         <div id="demo-grid"></div>
 
         <div class="has-text-centered" style="margin-top:2rem">
-          <a class="button is-small is-dark is-rounded" href="more.html">More samples →</a>
+          <a class="button is-small is-dark is-rounded" href="demo_more.html">More samples →</a>
+        </div>
+        <div class="has-text-centered" style="margin-top:2rem">
+          <a class="button is-small is-dark is-rounded" href="demo_supp.html">Supplementary samples →</a>
         </div>
 
       </div> <!-- /.column -->
